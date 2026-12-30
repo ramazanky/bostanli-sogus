@@ -110,7 +110,7 @@ $genelToplam = $araToplam + $kdv;
             <select id="kategoriSelect" class="form-select form-select-sm">
               <option value="">Tümü</option>
               <option value="yiyecek">Yiyecek</option>
-              <option value="icecek">İçecek</option>
+              <option value="içecek">İçecek</option>
             </select>
           </div>
 
