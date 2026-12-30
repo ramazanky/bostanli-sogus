@@ -14,9 +14,6 @@ function ozyinelemeliEnvanterDegeri(array $kalemler, int $index = 0): float {
     return ($adet * $fiyat) + ozyinelemeliEnvanterDegeri($kalemler, $index + 1);
 }
 
-    $satirDegeri = (float)($urunler[$index]['urunStok'] ?? 0) * (float)($urunler[$index]['fiyat'] ?? 0);
-    return $satirDegeri + ozyinelemeliEnvanterDegeri($urunler, $index + 1);
-}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['siparis_id'])) {
