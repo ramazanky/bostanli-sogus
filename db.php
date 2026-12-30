@@ -13,7 +13,7 @@ function getDbConnection(): PDO
     $port = getenv('DB_PORT') ?: '3306';
     $name = getenv('DB_NAME') ?: 'bostanliSogus';
     $user = getenv('DB_USER') ?: 'root';
-    $pass = getenv('DB_PASS') ?: '123';
+    $pass = getenv('DB_PASS') ?: '';
 
     $dsn = sprintf(
         'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
