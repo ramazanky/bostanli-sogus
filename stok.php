@@ -5,11 +5,14 @@ $pdo = getDbConnection();
 $mesaj = '';
 $hata = '';
 
-function ozyinelemeliEnvanterDegeri(array $urunler, int $index = 0): float
-{
-    if ($index >= count($urunler)) {
+function ozyinelemeliEnvanterDegeri(array $kalemler, int $index = 0): float {
+    if ($index >= count($kalemler)) {
         return 0.0;
     }
+    $adet  = max(0.0, (float)($kalemler[$index]['stok_miktari'] ?? 0));
+    $fiyat = max(0.0, (float)($kalemler[$index]['birim_fiyat'] ?? 0));
+    return ($adet * $fiyat) + ozyinelemeliEnvanterDegeri($kalemler, $index + 1);
+}
 
     $satirDegeri = (float)($urunler[$index]['urunStok'] ?? 0) * (float)($urunler[$index]['fiyat'] ?? 0);
     return $satirDegeri + ozyinelemeliEnvanterDegeri($urunler, $index + 1);
@@ -295,13 +298,6 @@ $kritikSayisi = count($kritikUrunler);
         kaydetBtn.textContent = 'Güncelle';
         urunAdi.focus();
       });
-    });
-
-    temizleBtn.addEventListener('click', () => {
-      urunId.value = '';
-      document.getElementById('stokForm').reset();
-      formBaslik.textContent = 'Yeni Ürün Ekle';
-      kaydetBtn.textContent = 'Kaydet';
     });
   </script>
 </body>
